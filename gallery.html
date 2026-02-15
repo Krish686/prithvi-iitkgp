@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Archive | PRITHVI 2026</title>
+    
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Rajdhani:wght@300;500;600;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function () {
+            emailjs.init({ publicKey: "tJuZgvSUcozIZtvrF" });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+        })();
+    </script>
+</head>
+
+<body>
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div id="geo-canvas" aria-hidden="true"></div> <nav>
+        <div class="logo-group">
+            <a href="https://gg.iitkgp.ac.in/" target="_blank" title="Dept of Geology & Geophysics">
+                <img src="./assets/logos/gg_logo.png" alt="Dept Jubilee" class="nav-logo secondary-logo">
+            </a>
+
+            <a href="index.html" class="main-logo-link">
+                <img src="./assets/logos/prithvi-logo.png" alt="Prithvi 26" class="nav-logo primary-logo">
+            </a>
+
+            <a href="#" title="Earth Science Study Circle">
+                <img src="./assets/logos/ESSC_logo.png" alt="ESSC" class="nav-logo secondary-logo">
+            </a>
+        </div>
+        <div class="nav-actions">
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="index.html#about" class="nav-item">About</a>
+                <a href="gallery.html" class="nav-item active">Gallery</a>
+                <a href="team.html" class="nav-item">Team</a>
+                <a href="index.html#contact" class="nav-item">Contact</a>
+            </div>
+
+            <button class="btn-theme" id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <button id="navAuthBtn" onclick="handleAuthClick()" class="nav-item auth-btn">LOGIN</button>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu" aria-label="Close menu">✕</button>
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="index.html#about" class="mobile-link">About</a>
+        <a href="gallery.html" class="mobile-link">Gallery</a>
+        <a href="team.html" class="mobile-link">Team</a>
+        <a href="index.html#contact" class="mobile-link">Contact</a>
+        <button id="mobileAuthBtn" onclick="handleAuthClick()" class="nav-item auth-btn">
+            Login
+        </button>
+    </div>
+
+    <section class="section" style="margin-top: 80px; padding-bottom: 2rem; display: flex; flex-direction: column; align-items: center; text-align: center;">
+        <h1 class="shimmer-text" style="font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 1rem;">
+            VISUAL ARCHIVE
+        </h1>
+        <p style="color: var(--text-sub); max-width: 600px; font-size: 1.1rem; margin-bottom: 2rem;">
+            A collection of moments defining our legacy. Explore the history of Prithvi through the lens.
+        </p>
+
+        <div class="gallery-filters reveal">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="events">EVENTS</button>
+            <button class="filter-btn" data-filter="campus">CAMPUS</button>
+            <button class="filter-btn" data-filter="people">PEOPLE</button>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="gallery-grid">
+            
+            <figure class="g-item g-span-2 reveal" data-category="campus">
+                <img src="./assets/gallery/prithvi-letters.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=800&q=80'" 
+                     alt="Students with Prithvi Letters" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>SPIRIT OF PRITHVI</h3>
+                        <span>Campus Life</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-category="events">
+                <img src="./assets/gallery/lamp-lighting.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1514533450685-4493e01d1fdc?auto=format&fit=crop&w=400&q=80'" 
+                     alt="Inauguration" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>TRADITION</h3>
+                        <span>Inauguration</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-category="events">
+                <img src="./assets/gallery/rock-identification.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1581093588401-fbb073d78538?auto=format&fit=crop&w=400&q=80'" 
+                     alt="Minrex Competition" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>MINREX</h3>
+                        <span>Competition</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="g-item g-span-2 g-row-2 reveal" data-category="events">
+                <img src="./assets/gallery/audience-full.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=800&q=80'" 
+                     alt="Full Auditorium" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>SYMPOSIUM</h3>
+                        <span>Main Hall</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-category="people">
+                <img src="./assets/gallery/guest-lecture.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&w=400&q=80'" 
+                     alt="Guest Lecture" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>EXPERT TALKS</h3>
+                        <span>Guest Lecture</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="g-item reveal" data-category="events">
+                <img src="./assets/gallery/poster-demo.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80'" 
+                     alt="Poster Presentation" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>INNOVATION</h3>
+                        <span>Poster Pres</span>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure class="g-item g-span-2 reveal" data-category="campus">
+                <img src="./assets/gallery/campus-ride.jpg" 
+                     onerror="this.src='https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80'" 
+                     alt="Campus Joyride" loading="lazy">
+                <figcaption class="g-overlay">
+                    <div class="g-text">
+                        <h3>CAMPUS LIFE</h3>
+                        <span>Joyride</span>
+                    </div>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div style="text-align: center; margin-top: 4rem;">
+            <a href="index.html" class="btn-primary">BACK TO BASE</a>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="f-col">
+                <a href="#home" class="logo" style="margin-bottom: 1rem; display: inline-flex;">
+                    <i class="fas fa-layer-group" aria-hidden="true"></i>
+                    <span>PRITHVI 2026</span>
+                </a>
+                <p class="f-text">The premier Earth Science Symposium of IIT Kharagpur. Fostering innovation in geology
+                    and geophysics since 2009.</p>
+                <form class="newsletter" id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+                    <input type="email" name="user_email" id="newsEmail" placeholder="Email for updates"
+                        class="news-input" required aria-label="Newsletter subscription email">
+                    <button type="submit" class="news-btn" aria-label="Subscribe to newsletter">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="f-col">
+                <h4>QUICK LINKS</h4>
+                <a href="index.html#events" class="f-link">Competitions</a>
+                <a href="gallery.html" class="f-link">Visual Archive</a>
+                <a href="index.html#register" class="f-link">Registration</a>
+                <a href="#" class="f-link">Sponsorship Brochure</a>
+            </div>
+
+            <div class="f-col">
+                <h4>CONTACT</h4>
+                <div class="contact-pill">
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                    <span>Mr. Rahul Kumar (Convener)</span>
+                </div>
+                <div class="contact-pill">
+                    <i class="fas fa-phone" aria-hidden="true"></i>
+                    <a href="tel:+919876543210">+91 98765 43210</a>
+                </div>
+                <div class="contact-pill">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <a href="mailto:prithvi@iitkgp.ac.in">prithvi@iitkgp.ac.in</a>
+                </div>
+                <div class="contact-pill">
+                    <i class="fas fa-map-pin" aria-hidden="true"></i>
+                    <span>Dept. Geology, IIT Kharagpur</span>
+                </div>
+            </div>
+
+            <div class="f-col">
+                <h4>LEGAL</h4>
+                <a href="#" class="f-link">Privacy Policy</a>
+                <a href="#" class="f-link">Terms of Service</a>
+                <a href="#" class="f-link">Code of Conduct</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div style="color: var(--text-sub); font-size: 0.9rem;">&copy; 2026 Prithvi IIT Kharagpur. All Rights Reserved.</div>
+            <div class="socials" role="list">
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/prithvi.iitkgp" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/prithvi-iit-kgp/" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="authModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-container">
+            <div id="forgotPassView" class="auth-view hidden">
+                <h2>RECOVER ACCESS</h2>
+                <p>Enter your registered email to receive a reset link.</p>
+                <form onsubmit="handlePasswordResetSubmit(event)">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="resetEmail" class="input-field" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width" style="margin-top: 1.5rem;">SEND RESET LINK</button>
+                </form>
+                <p class="switch-auth">Remembered it? <a onclick="switchView('login')">Back to Login</a></p>
+            </div>
+
+            <button class="close-modal" onclick="closeAuthModal()">✕</button>
+
+            <div id="loginView" class="auth-view">
+                <h2>WELCOME BACK</h2>
+                <p>Access your expedition profile.</p>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" class="input-field" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPass" class="input-field" required>
+                    </div>
+                    <div style="text-align: right; margin-bottom: 1rem;">
+                        <a onclick="switchView('forgot')" style="color: var(--primary); font-size: 0.85rem; cursor: pointer;">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit">LOGIN</button>
+                </form>
+                <div class="auth-divider"><span>OR</span></div>
+                <button type="button" class="btn-google" onclick="handleGoogleLogin()">
+                    <i class="fab fa-google"></i> Continue with Google
+                </button>
+                <p class="switch-auth">New explorer? <a onclick="switchView('register')">Create Account</a></p>
+            </div>
+
+            <div id="registerView" class="auth-view hidden">
+                <div id="step1" class="reg-step">
+                    <h2>CREATE ACCOUNT</h2>
+                    <p>Start your journey.</p>
+                    <button type="button" class="btn-google" onclick="handleGoogleLogin()">
+                        <i class="fab fa-google"></i> Sign up with Google
+                    </button>
+                    <div class="auth-divider"><span>OR USE EMAIL</span></div>
+                    <div class="input-group">
+                        <label>Email <span class="required">*</span></label>
+                        <input type="email" id="regEmail" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label>Create Password <span class="required">*</span></label>
+                        <input type="password" id="regPass" class="input-field" placeholder="8+ chars, Symbol, Number">
+                    </div>
+                    <button type="button" class="btn-primary full-width" onclick="nextStep(2)">NEXT: DETAILS &rarr;</button>
+                    <p class="switch-auth">Already registered? <a onclick="switchView('login')">Login here</a></p>
+                </div>
+
+                <div id="step2" class="reg-step hidden">
+                    <h2>YOUR PROFILE</h2>
+                    <div class="input-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" id="regName" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="regPhone" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label>Institution <span class="required">*</span></label>
+                        <input type="text" id="regInst" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label>Year <span class="required">*</span></label>
+                        <select id="regYear" class="input-field">
+                            <option value="1st">1st Year</option>
+                            <option value="2nd">2nd Year</option>
+                            <option value="3rd">3rd Year</option>
+                            <option value="4th">4th Year</option>
+                            <option value="PG">PG/PhD</option>
+                        </select>
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="prevStep(1)" class="btn-secondary">BACK</button>
+                        <button onclick="nextStep(3)" class="btn-primary">NEXT &rarr;</button>
+                    </div>
+                </div>
+
+                <div id="step3" class="reg-step hidden">
+                    <h2>CONFIRM SPOT</h2>
+                    <div class="payment-box">
+                        <p>Registration Fee: <strong>₹2500</strong></p>
+                        <p>UPI ID: <strong>prithvi@upi</strong></p>
+                    </div>
+                    <div class="input-group">
+                        <label>Transaction ID (UTR) *</label>
+                        <input type="text" id="regTxn" class="input-field" placeholder="Enter 12-digit UTR">
+                    </div>
+                    <div class="btn-group">
+                        <button onclick="prevStep(2)" class="btn-secondary">BACK</button>
+                        <button onclick="submitRegistration()" class="btn-submit">COMPLETE</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profileView" class="auth-view hidden">
+                <div class="profile-header">
+                    <div class="profile-avatar"><i class="fas fa-user-astronaut"></i></div>
+                    <h2 id="profileNameDisplay">Explorer</h2>
+                    <p id="profileEmailDisplay" style="color: var(--primary); font-size: 0.9rem;">user@example.com</p>
+                </div>
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="switchProfileTab('details')">Details</button>
+                    <button class="tab-btn" onclick="switchProfileTab('security')">Security</button>
+                </div>
+                <div id="tabDetails" class="profile-content">
+                    <div class="digital-id-card">
+                        <div class="id-details">
+                            <span class="id-badge">Explorer Pass</span>
+                            <h3 id="cardName">LOADING...</h3>
+                            <p id="cardId">ID: ....</p>
+                        </div>
+                        <i class="fas fa-qrcode" style="font-size: 3rem; color: var(--text-main); opacity: 0.8;"></i>
+                    </div>
+                    <div style="text-align: right; margin-bottom: 1rem;">
+                        <button id="editProfileBtn" onclick="toggleEditMode(true)" style="background: none; border: none; color: var(--primary); cursor: pointer;">
+                            <i class="fas fa-pen"></i> Edit Details
+                        </button>
+                    </div>
+                    <form onsubmit="updateUserProfile(event)">
+                        <div class="form-row" style="margin-bottom: 1rem; gap: 1rem;">
+                            <div class="input-group">
+                                <label>Full Name</label>
+                                <input type="text" id="profName" class="input-field" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label>Phone</label>
+                                <input type="tel" id="profPhone" class="input-field" disabled>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-bottom: 1rem; gap: 1rem;">
+                            <div class="input-group">
+                                <label>Institution</label>
+                                <input type="text" id="profInst" class="input-field" disabled>
+                            </div>
+                            <div class="input-group">
+                                <label>Year</label>
+                                <select id="profYear" class="input-field" disabled>
+                                    <option value="1st">1st Year</option>
+                                    <option value="2nd">2nd Year</option>
+                                    <option value="3rd">3rd Year</option>
+                                    <option value="4th">4th Year</option>
+                                    <option value="PG">PG/PhD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div id="editActions" class="btn-group hidden">
+                            <button type="button" class="btn-secondary" onclick="toggleEditMode(false)">CANCEL</button>
+                            <button type="submit" class="btn-primary">VERIFY & SAVE</button>
+                        </div>
+                    </form>
+                </div>
+                <div id="tabSecurity" class="profile-content hidden">
+                    <form onsubmit="changeUserPassword(event)">
+                        <div class="input-group">
+                            <label>New Password</label>
+                            <input type="password" id="newPass" class="input-field">
+                        </div>
+                        <div class="input-group" style="margin-top: 1rem;">
+                            <label>Confirm Password</label>
+                            <input type="password" id="confirmPass" class="input-field">
+                        </div>
+                        <button type="submit" class="btn-primary full-width" style="margin-top: 1.5rem;">UPDATE PASSWORD</button>
+                    </form>
+                </div>
+                <button onclick="handleLogout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i> LOGOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="reauthModal" class="modal-overlay hidden" style="z-index: 4000;">
+        <div class="modal-container" style="max-width: 400px; border-color: var(--accent);">
+            <h3 style="margin-bottom: 1rem; color: var(--accent);">SECURITY CHECK</h3>
+            <p style="margin-bottom: 1.5rem;">Please enter your current password.</p>
+            <input type="password" id="reauthPass" class="input-field" placeholder="Current Password">
+            <div class="btn-group" style="margin-top: 1.5rem;">
+                <button onclick="cancelReauth()" class="btn-secondary">CANCEL</button>
+                <button onclick="confirmReauth()" class="btn-primary" style="background: var(--accent); border-color: var(--accent);">CONFIRM</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+
+    <script src="./scripts/firebase-config.js"></script>
+
+    <script src="./scripts/theme.js"></script>
+    <script src="./scripts/earth.js"></script>
+    <script src="./scripts/timer.js"></script>
+    <script src="./scripts/login.js"></script>
+    <script src="./scripts/register.js"></script>
+    <script src="./scripts/profile.js"></script>
+    <script src="./scripts/main.js"></script>
+
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.g-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                items.forEach(item => {
+                    const category = item.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.style.opacity = '1', 100);
+                    } else {
+                        item.style.opacity = '0';
+                        setTimeout(() => item.style.display = 'none', 400);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

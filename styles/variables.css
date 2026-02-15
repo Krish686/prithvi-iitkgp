@@ -1,0 +1,44 @@
+/* ===========================
+   1. VARIABLES & THEMES
+   =========================== */
+:root {
+    --transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    --font-display: 'Syne', sans-serif;
+    --font-tech: 'Michroma', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+}
+
+/* DARK MODE (Seismic Night) - DEFAULT */
+[data-theme="dark"] {
+    --bg-deep: #030305;
+    --bg-grad: radial-gradient(circle at center, #0f172a 0%, #000000 100%);
+    --text-main: #ffffff;
+    --text-sub: #94a3b8;
+    --primary: #00f2ff;
+    --secondary: #7c3aed;
+    --accent: #ff0055;
+    
+    /* This defines the background for your cards */
+    --glass: rgba(20, 20, 30, 0.6); 
+    
+    --border: rgba(255, 255, 255, 0.1);
+    --nav-bg: rgba(3, 3, 5, 0.85);
+    --shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+}
+
+/* LIGHT MODE (Glacial Day) */
+[data-theme="light"] {
+    --bg-deep: #f8fafc;
+    --bg-grad: radial-gradient(circle at center, #e0f2fe 0%, #f1f5f9 100%);
+    --text-main: #0f172a;
+    --text-sub: #475569;
+    --primary: #0284c7;
+    --secondary: #0d9488;
+    --accent: #ea580c;
+    
+    --glass: rgba(255, 255, 255, 0.7);
+    
+    --border: rgba(0, 0, 0, 0.08);
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --shadow: 0 20px 40px rgba(2, 132, 199, 0.15);
+}

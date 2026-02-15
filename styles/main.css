@@ -1,0 +1,21 @@
+/* =========================================
+   PRITHVI 2026 - MASTER STYLESHEET
+   ========================================= */
+
+/* 1. Core Variables (Colors & Themes) */
+@import 'variables.css';
+
+/* 2. Base Styles (Resets & Typography) */
+@import 'base.css';
+
+/* 3. Layout (Nav, Footer, Grid Structure) */
+@import 'layout.css';
+
+/* 4. Components (Buttons, Forms, Cards) */
+@import 'components.css';
+
+/* 5. Sections (Hero, Events, Team, Gallery specific styles) */
+@import 'sections.css';
+
+/* 6. Animations (Keyframes & Effects) */
+@import 'animations.css';

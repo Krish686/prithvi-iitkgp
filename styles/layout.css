@@ -1,0 +1,403 @@
+/* ===========================
+   3. LAYOUT (NAV, FOOTER, GRIDS)
+   =========================== */
+
+/* --- NAVIGATION --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: all 0.3s;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-item {
+    color: var(--text-sub);
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-item:hover,
+.nav-item:focus {
+    color: var(--primary);
+}
+
+.nav-item::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width 0.3s;
+}
+
+.nav-item:hover::after,
+.nav-item:focus::after {
+    width: 100%;
+}
+
+/* --- LOGO GROUP & BRANDING --- */
+/* Centralized here - Removed from sections.css */
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1002;
+}
+
+.main-logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.nav-logo:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.8));
+}
+
+/* Secondary Logos (Round: Dept & ESSC) */
+.secondary-logo {
+    height: 42px;
+    width: 42px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 3px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.secondary-logo:hover {
+    transform: scale(1.15) rotate(5deg);
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary);
+    z-index: 10;
+}
+
+/* Primary Logo (Prithvi Text) */
+.primary-logo {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 4px 14px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
+}
+
+.primary-logo:hover {
+    transform: scale(1.05);
+    background: #ffffff;
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+}
+
+/* Generic Footer Logo */
+.logo {
+    font-family: var(--font-tech);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    color: var(--text-main);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.logo i {
+    color: var(--primary);
+    font-size: clamp(1.3rem, 4vw, 1.8rem);
+}
+
+/* --- HAMBURGER & MOBILE MENU --- */
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0.5rem;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-deep);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transform: translateY(-100%);
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1), visibility 0s linear 0.5s;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.3, 1), visibility 0s linear 0s;
+}
+
+.mobile-link {
+    font-size: 2rem;
+    font-family: var(--font-display);
+    color: var(--text-main);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.mobile-link:hover,
+.mobile-link:focus {
+    color: var(--primary);
+}
+
+.close-menu {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-sub);
+    background: none;
+    border: none;
+    transition: 0.3s;
+}
+
+.close-menu:hover {
+    color: var(--primary);
+}
+
+/* --- FOOTER --- */
+footer {
+    background: var(--bg-deep);
+    border-top: 1px solid var(--border);
+    padding: 5rem 5% 2rem;
+    margin-top: 6rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.f-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.f-col h4 {
+    color: var(--text-main);
+    font-family: var(--font-display);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+}
+
+.f-text {
+    color: var(--text-sub);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.f-link {
+    display: block;
+    color: var(--text-sub);
+    text-decoration: none;
+    margin-bottom: 0.8rem;
+    transition: 0.3s;
+}
+
+.f-link:hover,
+.f-link:focus {
+    color: var(--primary);
+    transform: translateX(5px);
+}
+
+.section {
+    padding: clamp(4rem, 8vw, 8rem) 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.sec-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.sec-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.sec-header p {
+    color: var(--text-sub);
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    padding: 0 1rem;
+}
+
+/* --- RESPONSIVE ADJUSTMENTS --- */
+@media (max-width: 1024px) {
+    .logo-group {
+        gap: 0.8rem;
+    }
+
+    .secondary-logo {
+        height: 40px;
+        width: 40px;
+    }
+
+    .primary-logo {
+        height: 45px;
+    }
+}
+
+@media (max-width: 968px) {
+    nav {
+        padding: 1rem 3%;
+    }
+
+    .nav-links,
+    #navAuthBtn,
+    /* Explicitly hide the desktop auth btn */
+    nav .btn-primary {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+        z-index: 1001;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-actions .auth-btn {
+        display: none !important;
+    }
+    
+    .hamburger {
+        display: block !important;
+        margin-left: 1rem;
+    }
+
+    .nav-logo {
+        height: 35px;
+    }
+
+    .primary-logo {
+        height: 45px;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr !important;
+        padding: 0 1.5rem !important;
+        gap: 2rem !important;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .f-col {
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-group {
+        gap: 0.5rem;
+        padding-right: 0;
+    }
+
+    .secondary-logo {
+        height: 34px;
+        width: 34px;
+        padding: 2px;
+    }
+
+    .primary-logo {
+        height: 32px;
+        padding: 3px 10px;
+    }
+
+    nav {
+        padding: 0.8rem 3%;
+    }
+
+    .section {
+        padding: 4rem 1rem;
+    }
+
+    .logo {
+        font-size: 1.1rem;
+    }
+
+    .logo i {
+        font-size: 1.3rem;
+    }
+}

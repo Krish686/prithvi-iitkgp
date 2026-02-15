@@ -1,0 +1,62 @@
+/* ===========================
+   2. RESET & BASE STYLES
+   =========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    width: 100%;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+    transition: background var(--transition), color var(--transition);
+    line-height: 1.6;
+}
+
+/* Noise Texture Overlay */
+.noise-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 50;
+}
+
+/* 3D Canvas Background */
+#geo-canvas {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+}
+
+canvas { display: block; }
+
+/* Accessibility Focus */
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* --- SAFETY FIX FOR HIDDEN ELEMENTS --- */
+/* If JS is missing, ensure elements are visible */
+.no-js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Print Styles */
+@media print {
+    nav, footer, .btn-theme, .hamburger, .scroll-down { display: none; }
+    body { background: #fff; color: #000; }
+}
